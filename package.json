@@ -1,0 +1,94 @@
+{
+  "name": "medusa-plugin-ksef",
+  "version": "0.1.0",
+  "description": "KSeF e-invoicing for Medusa 2: FA(3) invoices from orders sent to the Polish National e-Invoice System, with buyer NIP checks (VIES, Ministry of Finance white list).",
+  "author": "EPKO (https://epko.tech)",
+  "license": "MIT",
+  "homepage": "https://github.com/EPKO-Tech/medusa-plugin-ksef#readme",
+  "files": [
+    ".medusa/server/**"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./lib": "./.medusa/server/src/lib/index.js",
+    "./.medusa/server/src/modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./*": "./.medusa/server/src/*.js",
+    "./admin": {
+      "import": "./.medusa/server/src/admin/index.mjs",
+      "require": "./.medusa/server/src/admin/index.js",
+      "default": "./.medusa/server/src/admin/index.js"
+    }
+  },
+  "keywords": [
+    "medusa",
+    "medusa-plugin",
+    "medusa-v2",
+    "medusa-plugin-other",
+    "ksef",
+    "e-faktura",
+    "fa3",
+    "invoice",
+    "poland",
+    "vat",
+    "nip",
+    "vies",
+    "biala-lista"
+  ],
+  "scripts": {
+    "build": "medusa plugin:build",
+    "dev": "medusa plugin:develop",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "medusa plugin:build"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "peerDependencies": {
+    "@medusajs/admin-sdk": "^2.10.0",
+    "@medusajs/cli": "^2.10.0",
+    "@medusajs/framework": "^2.10.0",
+    "@medusajs/medusa": "^2.10.0",
+    "@medusajs/ui": "^4.0.0",
+    "react": "^18.3.1"
+  },
+  "peerDependenciesMeta": {
+    "@medusajs/admin-sdk": {
+      "optional": true
+    },
+    "@medusajs/cli": {
+      "optional": true
+    },
+    "@medusajs/ui": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "ksef-client-ts": "^0.17.0"
+  },
+  "devDependencies": {
+    "@medusajs/admin-sdk": "^2.22.7",
+    "@medusajs/cli": "^2.22.7",
+    "@medusajs/framework": "^2.22.7",
+    "@medusajs/icons": "^2.22.7",
+    "@medusajs/medusa": "^2.22.7",
+    "@medusajs/test-utils": "^2.22.7",
+    "@medusajs/ui": "^4.2.9",
+    "@swc/core": "^1.16.30",
+    "@types/react": "^18.3.32",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EPKO-Tech/medusa-plugin-ksef.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EPKO-Tech/medusa-plugin-ksef/issues"
+  }
+}
