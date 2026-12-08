@@ -1,0 +1,14 @@
+{
+  "env": {
+    "GIT_AUTHOR_NAME": "Patryk Korzeniowski",
+    "GIT_AUTHOR_EMAIL": "40776664+patrykkorzeniowski@users.noreply.github.com",
+    "GIT_COMMITTER_NAME": "Patryk Korzeniowski",
+    "GIT_COMMITTER_EMAIL": "40776664+patrykkorzeniowski@users.noreply.github.com"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "includeCoAuthoredBy": false
+}
