@@ -15,6 +15,8 @@ Built on [`ksef-client-ts`](https://www.npmjs.com/package/ksef-client-ts) (MIT).
 
 ## Install
 
+> **Coming soon to npm.** `medusa-plugin-ksef` is not published yet, so the command below will fail until the first release (`0.1.0`). Watch this repository (Releases only) to get notified. Want to try it before that? Clone the repository, run `npm ci && npm run build`, and add it to your store with `npm install /path/to/medusa-plugin-ksef`.
+
 ```bash
 npm install medusa-plugin-ksef
 npx medusa db:migrate
@@ -163,3 +165,7 @@ KSEF_LIVE=1 npx vitest run src/lib/__tests__/live-ksef-test.test.ts
 ## License
 
 MIT, © 2026 [EPKO](https://epko.tech)
+
+---
+
+Built and maintained by **[EPKO](https://epko.tech/en)**. We build custom software, automations and AI assistants for companies, and stay with them after launch. We run our own products in production, so we know what happens to a system in its second and third year. Need KSeF or Medusa work done for your store? [Talk to us](https://epko.tech/en/contact).
