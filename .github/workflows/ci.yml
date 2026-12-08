@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get install -y libxml2-utils
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Unit tests (FA(3) XML checked against the official XSD)
+        run: npm test
+      - name: Build
+        run: npx medusa plugin:build
+      # Real invoice to KSeF TEST (no legal effect). Not blocking: the
+      # Ministry of Finance test environment has maintenance windows.
+      - name: Live test against KSeF TEST
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          KSEF_LIVE: "1"
+        run: npx vitest run src/lib/__tests__/live-ksef-test.test.ts
